@@ -41,7 +41,7 @@ MACS Kulübü Web Sitesi, Eskişehir Osmangazi Üniversitesi Matematik ve Bilgis
 - **İkonlar**: Lucide React 0.544.0
 - **Styling**: Custom CSS + CSS Modules
 - **Build**: Create React App
-- **Deploy**: Vercel
+- **Deploy**: Plesk Git (sunucuda build) — [deploy/plesk/FRONTEND.md](deploy/plesk/FRONTEND.md)
 
 ### Backend
 - **Yeni API (`backend-ts`)**: Bun `1.3.5`, Hono (`@hono/zod-openapi`), Zod, Drizzle ORM, `postgres`, Pino — [backend-ts/README.md](backend-ts/README.md)
@@ -198,10 +198,12 @@ Detaylı şema için [DOCUMENTATION.md](docs/DOCUMENTATION.md) dosyasına bakın
 
 ## 🌐 Deployment
 
-### Frontend (Vercel)
-- Frontend Vercel üzerinde yayınlanır (otomatik deployment, git push ile)
-- Custom domain: macsclub.com.tr
-- Environment variables Vercel dashboard'dan ayarlanır
+### Frontend (Plesk Git)
+- Frontend VPS'teki Plesk'te yayınlanır: GitHub push → webhook → Plesk Git seçili branch'i (`main` veya `design/winter`) çeker → `scripts/plesk-deploy-frontend.sh` sunucuda build alıp `httpdocs`'a yayınlar
+- Domain: macsclub.com.tr
+- Build env değişkenleri (`REACT_APP_*`) sunucuda `private/frontend.env` dosyasında durur
+- Kurulum, branch değiştirme, geri alma ve doğrulama: [deploy/plesk/FRONTEND.md](deploy/plesk/FRONTEND.md)
+- GitHub Actions (`frontend-build.yml`) yalnız build kontrolü yapar, deploy etmez
 
 ### Backend (VPS, Docker konteynerleri)
 Backend VPS üzerinde Docker konteynerleri olarak çalışır ve Plesk nginx arkasında yayınlanır (Railway artık kullanılmıyor):
@@ -304,7 +306,7 @@ Bu proje MACS Kulübü tarafından geliştirilmiştir. Tüm hakları saklıdır.
 - ✅ Admin panel (dashboard, içerik yönetimi, kullanıcı yönetimi)
 - ✅ JWT authentication ve güvenlik özellikleri
 - ✅ Responsive tasarım ve modern UI
-- ✅ Vercel ve Railway deployment
+- ✅ Vercel ve Railway deployment (sonradan VPS + Plesk'e taşındı)
 
 ---
 

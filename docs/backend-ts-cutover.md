@@ -11,7 +11,7 @@ Bu doküman, mevcut Python/FastAPI (`backend`, konteyner `macs-backend`, port `8
 Geçişten önce VPS üzerinde aşağıdakileri tespit edip yedekle (dizin/port tahmin etme):
 
 1. **Repo çalışma dizini ve Compose**: `deploy-backend-ts.sh` varsayılan olarak `REPO_DIR=/opt/macs-website` bekler. Mevcut kurulum `/opt/macs` altında ise script env ile (`REPO_DIR=/opt/macs`) veya dizin hizalaması ile doğrulanmalıdır.
-2. **Docker / Compose sürümleri**: `docker compose version` ve çalışan `macs-db` ile `macs-backend` konteynerlerinin ağ/volume yapısı. Frontend VPS'te çalışmaz; Vercel üzerinde yayınlanır (VPS'te `macs-frontend` konteyneri beklenmez).
+2. **Docker / Compose sürümleri**: `docker compose version` ve çalışan `macs-db` ile `macs-backend` konteynerlerinin ağ/volume yapısı. Frontend konteyner olarak çalışmaz; Plesk Git ile sunucuda build alınıp `macsclub.com.tr` `httpdocs`'una statik olarak yayınlanır (VPS'te `macs-frontend` konteyneri beklenmez; bkz. [deploy/plesk/FRONTEND.md](../deploy/plesk/FRONTEND.md)).
 3. **nginx ve Plesk durumu**:
    - `sudo nginx -v` ve `sudo nginx -V 2>&1` (`--with-http_v2_module`; `http2 on;` için nginx `>= 1.25.1` gerekir).
    - `sudo nginx -t` temiz geçmeli; `sudo nginx -T` ile etkin `api.macsclub.com.tr` vhost bloğu yedeklenmeli.

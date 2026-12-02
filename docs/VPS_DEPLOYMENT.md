@@ -2,6 +2,8 @@
 
 > **`backend-ts` Geçiş Notu:** Bu doküman başlangıçtaki Python/FastAPI (`backend`, port `8000`) Docker Compose kurulumunu ve `frontend`/`db`/Plesk temel kurulumunu anlatır. Yeni TypeScript/Bun (`backend-ts`, `127.0.0.1:8010`) canlı geçişi, shadow-diff doğrulaması, güncellenmiş Plesk nginx kuralları (`/uploads/` doğrudan nginx `alias` yerine `macs_backend_ts` proxy'si ve rate limit ayarları) ve geri alma (rollback) adımları için **[docs/backend-ts-cutover.md](backend-ts-cutover.md)** ile **[deploy/nginx/README.md](../deploy/nginx/README.md)** kılavuzlarını takip edin.
 
+> **Frontend Notu (2026-12):** Frontend artık Docker container'ı olarak değil, Plesk Git ile sunucuda build alınıp `macsclub.com.tr` `httpdocs`'una statik olarak yayınlanıyor. Bu dokümandaki `frontend` container / `--build frontend` / `frontend/nginx.conf` adımları frontend için geçerli değildir; güncel kurulum: **[deploy/plesk/FRONTEND.md](../deploy/plesk/FRONTEND.md)**.
+
 Backend, frontend ve PostgreSQL sunucuda **Docker Compose** ile ayaga kalkar.
 Plesk'in nginx'i yalnizca SSL sonlandirip container'lara proxy yapar.
 
