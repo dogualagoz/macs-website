@@ -41,7 +41,7 @@ MACS Kulübü Web Sitesi, Eskişehir Osmangazi Üniversitesi Matematik ve Bilgis
 - **İkonlar**: Lucide React 0.544.0
 - **Styling**: Custom CSS + CSS Modules
 - **Build**: Create React App
-- **Deploy**: Vercel
+- **Deploy**: Plesk Git (sunucuda build) — [deploy/plesk/FRONTEND.md](../deploy/plesk/FRONTEND.md)
 
 ### Backend
 - **Framework**: FastAPI 0.110.0
@@ -191,10 +191,11 @@ Detaylı şema için [DOCUMENTATION.md](docs/DOCUMENTATION.md) dosyasına bakın
 
 ## 🌐 Deployment
 
-### Frontend (Vercel)
-- Otomatik deployment (git push ile)
-- Custom domain: macsclub.com.tr
-- Environment variables Vercel dashboard'dan ayarlanır
+### Frontend (Plesk Git)
+- GitHub push → webhook → Plesk Git seçili branch'i çeker → `scripts/plesk-deploy-frontend.sh` sunucuda build alıp `httpdocs`'a yayınlar
+- Domain: macsclub.com.tr
+- Build env değişkenleri (`REACT_APP_*`) sunucuda `private/frontend.env` dosyasında durur
+- Ayrıntılar: [deploy/plesk/FRONTEND.md](../deploy/plesk/FRONTEND.md)
 
 ### Backend (Railway)
 - Otomatik deployment (git push ile)
@@ -289,7 +290,7 @@ Bu proje MACS Kulübü tarafından geliştirilmiştir. Tüm hakları saklıdır.
 - ✅ Admin panel (dashboard, içerik yönetimi, kullanıcı yönetimi)
 - ✅ JWT authentication ve güvenlik özellikleri
 - ✅ Responsive tasarım ve modern UI
-- ✅ Vercel ve Railway deployment
+- ✅ Vercel ve Railway deployment (sonradan VPS + Plesk'e taşındı)
 
 ---
 

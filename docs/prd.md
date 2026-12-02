@@ -35,6 +35,8 @@ MACS Kulübü'nün resmi tanıtım ve içerik yönetim sistemi. Kulüp projeleri
 - **Deployment**: Railway ✅
 
 ### Deployment
+> **Güncel durum (2026-12):** Frontend artık Vercel'de değil; VPS'teki Plesk'te Plesk Git ile sunucuda build alınıp yayınlanıyor. Bkz. [deploy/plesk/FRONTEND.md](../deploy/plesk/FRONTEND.md).
+
 - **Frontend**: Vercel (production & preview deployments) ✅
 - **Backend**: Railway (auto-scaling & monitoring) ✅
 - **Database**: Railway PostgreSQL (managed database) ✅

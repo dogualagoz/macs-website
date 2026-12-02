@@ -11,6 +11,7 @@ Development: http://localhost:8000
 ### 🔐 CORS Ayarları
 - Frontend origin'ler:
   - Production: https://macs-website.vercel.app
+  - Not: frontend artık Plesk'te `https://macsclub.com.tr` üzerinden yayınlanıyor; CORS listesinde bu origin bulunmalı. Bkz. [deploy/plesk/FRONTEND.md](../deploy/plesk/FRONTEND.md).
   - Development: http://localhost:3000
 - Allowed methods: GET, POST, PUT, DELETE, OPTIONS
 - Allowed headers: Content-Type, Authorization
