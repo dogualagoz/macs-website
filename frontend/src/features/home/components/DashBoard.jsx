@@ -6,6 +6,7 @@ import { mockEvents, mockEventCategories } from "../../events/data/mockEvents";
 import { mockProjects, mockProjectCategories } from "../../projects/data/mockProjects";
 import { USE_MOCK_FALLBACK } from "../../../shared/utils/mockFallback";
 import '../../../styles/pages/DashBoard.css';
+import { AsciiDivider } from '../../../shared/components/winter';
 
 const Dashboard = () => {
   const [loading, setLoading] = useState(true);
@@ -134,6 +135,7 @@ const Dashboard = () => {
             categories={eventCategories}
             featuredEvent={featuredEvent}
           />
+          <AsciiDivider tone="light" />
           <ProjectsSection
             projects={projects}
             categories={projectCategories}

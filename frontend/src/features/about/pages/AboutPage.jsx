@@ -3,6 +3,7 @@ import { GraduationCap, Lightbulb, Handshake, Target, Heart, Rocket, Users } fro
 import { m } from 'framer-motion';
 import '../../../styles/pages/about.css';
 import SEO from '../../../shared/components/seo/SEO';
+import { AsciiDivider, AsciiPageDecor, AsciiSnowCap } from '../../../shared/components/winter';
 import TeamSection from '../../team/components/TeamSection';
 import { getInitialsAvatar } from '../../../shared/utils/media';
 import { handleAvatarError } from '../../../utils/imageUtils';
@@ -116,12 +117,14 @@ const AboutPage = () => {
             <div className="about-page">
               {/* Hero Section */}
               <section className="about-hero">
+                <AsciiPageDecor layout="flank" />
                 <m.div
                   className="about-hero-content"
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.2 }}
                 >
+                  <AsciiSnowCap align="center" />
                   <h1 className="about-hero-title">
                     <span className="text-gradient">MACS</span> Topluluğu
                   </h1>
@@ -202,6 +205,8 @@ const AboutPage = () => {
                       </p>
                     </m.div>
                   </m.div>
+
+                  <AsciiDivider tone="light" />
 
                   {/* Değerlerimiz */}
                   <m.div
@@ -302,6 +307,8 @@ const AboutPage = () => {
                       <span className="stat-label">Yıllık Deneyim</span>
                     </m.div>
                   </m.div>
+
+                  <AsciiDivider tone="light" />
 
                   {/* Emeği Geçenler */}
                   <m.div

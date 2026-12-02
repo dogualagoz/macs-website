@@ -14,7 +14,7 @@ import Loading from './shared/components/feedback/Loading';
 // Scope'lamak ayrı bir iş; görsel karşılaştırmayla yapılmalı.
 import './styles/admin.css';
 import './styles/admin-reset.css';
-import Page404 from './shared/components/Page404';
+import { WinterLayer, WinterPage404, WinterScene } from './shared/components/winter';
 import ErrorBoundary from './shared/components/feedback/ErrorBoundary';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { LazyMotion, domAnimation } from 'framer-motion';
@@ -110,6 +110,7 @@ function App() {
     <LazyMotion features={domAnimation} strict>
     <AuthProvider>
       <ScrollToTop />
+      <WinterLayer />
       <div className="app">
         {/* Header'ı sadece admin ve login sayfalarında gösterme */}
         <Routes>
@@ -149,7 +150,7 @@ function App() {
             </Route>
             
             {/* 404 page */}
-            <Route path="*" element={<Page404 />} />
+            <Route path="*" element={<WinterPage404 />} />
           </Routes>
           </Suspense>
           </ErrorBoundary>
@@ -159,8 +160,8 @@ function App() {
         <Routes>
           <Route path="/admin/*" element={null} />
           <Route path="/login" element={null} />
-          <Route path="/projeler/*" element={<Footer variant="projects" />} />
-          <Route path="*" element={<Footer />} />
+          <Route path="/projeler/*" element={<><WinterScene /><Footer variant="projects" /></>} />
+          <Route path="*" element={<><WinterScene /><Footer /></>} />
         </Routes>
 
         <CookieConsent />

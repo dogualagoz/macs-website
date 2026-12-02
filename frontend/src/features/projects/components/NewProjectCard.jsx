@@ -57,7 +57,7 @@ const ProjectCard = ({ project, variant = 'default', index = 0 }) => {
       <MotionLink
         {...link}
         {...enter}
-        className={`group relative block overflow-hidden rounded-3xl border border-white/10 bg-[#1a2333] hover:border-macs-accent/50 transition-colors ${
+        className={`wt-cap group relative block overflow-hidden rounded-3xl border border-white/10 bg-[#1a2333] hover:border-macs-accent/50 transition-colors ${
           featured
             ? 'sm:col-span-2 xl:row-span-2 min-h-[380px]'
             : 'sm:col-span-2 min-h-[260px]'
@@ -95,7 +95,7 @@ const ProjectCard = ({ project, variant = 'default', index = 0 }) => {
     <MotionLink
       {...link}
       {...enter}
-      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#1a2333] hover:border-macs-accent/40 transition-colors [content-visibility:auto] [contain-intrinsic-size:auto_400px]"
+      className="wt-cap group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#1a2333] hover:border-macs-accent/40 transition-colors [content-visibility:auto] [contain-intrinsic-size:auto_400px]"
     >
       <div className="relative h-48 shrink-0 overflow-hidden">
         <img

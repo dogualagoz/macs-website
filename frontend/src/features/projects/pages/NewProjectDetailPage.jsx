@@ -9,6 +9,7 @@ import { USE_MOCK_FALLBACK } from '../../../shared/utils/mockFallback';
 import { handleAvatarError, handleImageError } from '../../../utils/imageUtils';
 import SEO from '../../../shared/components/seo/SEO';
 import { responsiveImgProps, withVariantFallback } from '../../../shared/utils/responsiveImage';
+import { AsciiPageDecor, AsciiSnowCap } from '../../../shared/components/winter';
 
 /**
  * New ProjectDetailPage Component
@@ -121,6 +122,7 @@ const NewProjectDetailPage = () => {
           <img fetchpriority="high" decoding="async" src={project.imageUrl} {...responsiveImgProps(project.imageUrl, '100vw')} alt={project.title} className="w-full h-full object-cover opacity-40 blur-sm" onError={withVariantFallback(handleImageError)} />
           <div className="absolute inset-0 bg-gradient-to-t from-[#07132b] via-[#07132b]/80 to-transparent" />
         </div>
+        <AsciiPageDecor layout="right" />
 
         <div className="container mx-auto px-4 h-full flex flex-col justify-end pb-12 relative z-10">
           <Link to="/projeler" className="absolute top-8 left-4 md:left-0 flex items-center gap-2 text-gray-300 hover:text-white bg-black/30 backdrop-blur-md px-4 py-2 rounded-full transition-all hover:bg-black/50">
@@ -141,6 +143,7 @@ const NewProjectDetailPage = () => {
              </span>
           </div>
 
+          <AsciiSnowCap />
           <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-4 tracking-tight drop-shadow-lg">
             {project.title}
           </h1>

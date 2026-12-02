@@ -13,6 +13,7 @@ import { GlassFold } from 'components/ui/glass-fold';
 import { m, AnimatePresence } from 'framer-motion';
 import ErrorMessage from '../../../shared/components/feedback/ErrorMessage';
 import SEO from '../../../shared/components/seo/SEO';
+import { AsciiPageDecor } from '../../../shared/components/winter';
 import { USE_MOCK_FALLBACK } from '../../../shared/utils/mockFallback';
 
 const TABS = [
@@ -141,10 +142,12 @@ const NewProjectsPage = () => {
         ) : (
           <m.div
             key="content"
+            className="relative"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
           >
+            <AsciiPageDecor layout="flank" top />
             <ProjectShowcase projects={projects} live={backdropSignal} />
 
             {/* İÇERİK: vitrinden sonra, arka planın durduğu bölge. Düz yüzeyler, blur yok. */}

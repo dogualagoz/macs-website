@@ -22,6 +22,7 @@ import '../../../styles/pages/events2.css'
 import SEO from '../../../shared/components/seo/SEO';
 import { USE_MOCK_FALLBACK } from '../../../shared/utils/mockFallback';
 import { parseApiDate, isPastApiDate } from '../../../shared/utils/apiDate';
+import { AsciiPageDecor, AsciiSnowCap } from '../../../shared/components/winter';
 
 /**
  * MACS Etkinlik Sayfası – Plan A (arka plan beyaz, hero lacivert overlay, kartlar beyaz)
@@ -147,6 +148,7 @@ function EventPageView({ event }) {
           aria-hidden
         />
         <div className="absolute inset-0 bg-[#07132b]/70" />
+        <AsciiPageDecor layout="ground" />
         <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -160,6 +162,7 @@ function EventPageView({ event }) {
           <div className="flex flex-col-reverse items-start gap-6 sm:gap-8 lg:grid lg:grid-cols-5 lg:gap-12">
             {/* Left: Title & Meta */}
             <div className="col-span-3 w-full">
+              <AsciiSnowCap />
               <div className="mb-3 sm:mb-4 flex flex-wrap items-center gap-2 sm:gap-3">
                 <m.span
                   variants={badgeVariants}

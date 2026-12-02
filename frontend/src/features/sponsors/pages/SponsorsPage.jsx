@@ -10,6 +10,7 @@ import '../../../styles/pages/sponsors.css';
 
 
 import SEO from '../../../shared/components/seo/SEO';
+import { AsciiPageDecor, AsciiSnowCap } from '../../../shared/components/winter';
 import { USE_MOCK_FALLBACK } from '../../../shared/utils/mockFallback';
 
 import { GridIcon, MapIcon, LocationIcon, DiscountIcon, GoogleMapsIcon, CloseIcon } from '../components/SponsorIcons';
@@ -168,12 +169,14 @@ export default function SponsorsPage() {
         <FeaturedSplit sponsors={featuredSponsors} />
       ) : (
         <section className="sponsors-hero">
+          <AsciiPageDecor layout="right" />
           <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="sponsors-hero__content"
           >
+            <AsciiSnowCap />
             <h1 className="sponsors-hero__title">Sponsorlarımız</h1>
             <p className="sponsors-hero__subtitle">
               MACS Kulübü'nü destekleyen değerli kurumlar ve işletmeler
@@ -410,7 +413,9 @@ function FeaturedSplit({ sponsors }) {
         <GradientBackground className="h-full w-full" />
       </div>
 
+      <AsciiPageDecor layout="flank" top />
       <div className="sponsors-split__heading">
+        <AsciiSnowCap align="center" />
         <h1 id="sponsorlar-baslik" className="sponsors-split__title">Sponsorlarımız</h1>
         <p className="sponsors-split__subtitle">
           MACS Kulübü'nü destekleyen değerli kurumlar ve işletmeler

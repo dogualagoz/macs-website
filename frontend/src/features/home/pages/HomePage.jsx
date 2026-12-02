@@ -4,6 +4,7 @@ import AboutSection from '../components/AboutSection';
 import Dashboard from "../components/DashBoard";
 import '../../../styles/pages/home.css';
 import SEO from "../../../shared/components/seo/SEO";
+import { AsciiDivider } from "../../../shared/components/winter";
 
 export default function Home() {
   return (
@@ -19,6 +20,7 @@ export default function Home() {
           <Dashboard></Dashboard>
           {/* <EventsSection />
           <ProjectsSection /> */}
+          <AsciiDivider tone="light" />
           <AboutSection />
       </div>
     </>

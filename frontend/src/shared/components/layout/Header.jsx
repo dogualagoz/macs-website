@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import '../../../styles/components/header.css';
+import { WinterGarland } from '../winter';
 
 const Header = ({ isScrolled = false }) => {
   const [menuOpen, setMenuOpen] = useState(false); // Menü açık/kapalı durumu
@@ -58,6 +59,8 @@ const Header = ({ isScrolled = false }) => {
           <a href="https://forms.gle/MXaCH1YG3qE4rsX36" target="_blank" rel="noopener noreferrer" className="JoinUs"><span>Bize Katıl!</span></a>
         </div>
       </div>
+
+      <WinterGarland />
 
       <div className="responsive-navbar">
         <div className="r-logo">
