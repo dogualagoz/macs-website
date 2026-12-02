@@ -27,7 +27,7 @@ MACS (Matematik ve Bilgisayar Bilimleri Topluluğu) web sitesi, Eskişehir Osman
 - **İkonlar**: Lucide React 0.544.0
 - **Styling**: Custom CSS + CSS Modules
 - **Build Tool**: Create React App (CRA)
-- **Deployment**: Plesk Git (VPS, sunucuda build) — [deploy/plesk/FRONTEND.md](../deploy/plesk/FRONTEND.md)
+- **Deployment**: Plesk Scheduled Task ile polling (VPS, sunucuda build) — [deploy/plesk/FRONTEND.md](../deploy/plesk/FRONTEND.md)
 
 ### Backend Stack
 - **Framework**: FastAPI 0.110.0
@@ -44,7 +44,7 @@ MACS (Matematik ve Bilgisayar Bilimleri Topluluğu) web sitesi, Eskişehir Osman
 - **Deployment**: Railway
 
 ### Deployment Infrastructure
-- **Frontend Host**: VPS + Plesk (Plesk Git ile otomatik deploy, Let's Encrypt SSL)
+- **Frontend Host**: VPS + Plesk (cron ile otomatik deploy (polling), Let's Encrypt SSL)
 - **Backend Host**: Railway (Auto-scaling, monitoring)
 - **Database**: Railway PostgreSQL (Managed database)
 - **File Storage**: Railway persistent volume (/app/uploads)
@@ -942,9 +942,9 @@ Railway platformuna otomatik olarak deploy edilir (git push ile).
 
 ## 🌐 Deployment
 
-### Frontend (Plesk Git)
+### Frontend (Plesk, cron polling)
 1. GitHub repository'ye push
-2. Webhook Plesk Git'i tetikler; Plesk seçili branch'i public olmayan dizine çeker
+2. Plesk Scheduled Task (cron, 5 dk) `scripts/plesk-poll-deploy.sh` ile uzak SHA'yı kontrol eder; değiştiyse branch'i public olmayan dizine çeker
 3. `scripts/plesk-deploy-frontend.sh` sunucuda build alıp `httpdocs`'a yayınlar
 4. Build env değişkenleri sunucuda `private/frontend.env` dosyasındadır
 5. Domain: macsclub.com.tr — ayrıntılar: [deploy/plesk/FRONTEND.md](../deploy/plesk/FRONTEND.md)
