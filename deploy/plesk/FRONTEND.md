@@ -1,10 +1,12 @@
-# Frontend'i Plesk Git ile yayınlama (macsclub.com.tr)
+# Frontend'i Plesk'te yayınlama (macsclub.com.tr)
 
-Frontend (CRA + craco, `frontend/`) artık Vercel'de değil, VPS'teki Plesk'te yayınlanır. Akış:
+Frontend (CRA + craco, `frontend/`) artık Vercel'de değil, VPS'teki Plesk'te yayınlanır. Akış (**cron ile polling**):
 
-1. GitHub'a push → GitHub webhook Plesk'i tetikler.
-2. Plesk Git eklentisi seçili branch'i (ör. `main` veya `design/winter`) **public olmayan** bir dizine çeker.
-3. "Additional deployment actions" ile `scripts/plesk-deploy-frontend.sh` çalışır: sunucuda `npm ci` + `npm run build`, sonra `build/` içeriğini `httpdocs`'a aşamalı olarak yayınlar.
+1. Plesk **Scheduled Task** (cron) her 5 dakikada `scripts/plesk-poll-deploy.sh`'i domain sistem kullanıcısıyla çalıştırır.
+2. Script `git ls-remote` ile canlı branch'in (`MACS_FRONTEND_BRANCH`) uzak SHA'sına bakar. Son başarılı deploy ile aynıysa **sessizce çıkar** (npm/build yok, ~1 sn).
+3. SHA değiştiyse repoyu **public olmayan** bir dizine (`private/macs-website-auto`) çeker ve `scripts/plesk-deploy-frontend.sh`'i çalıştırır: sunucuda `npm ci` + `npm run build`, sonra `build/` içeriğini `httpdocs`'a aşamalı yayınlar.
+
+> GitHub webhook yöntemi **çalışmadı**: GitHub, Plesk'in webhook adresine (port 8443) ulaşamıyor ("failed to connect to host"). Bu yüzden Plesk'ten GitHub'ı beklemek yerine Plesk GitHub'ı yoklar (pull). Repo public olduğu için kimlik bilgisi/deploy key gerekmez (HTTPS).
 
 API (`api.macsclub.com.tr`) ayrı bir vhost'tur, bu kurulum ona dokunmaz. VPS'te SSH (22) kapalı olduğu için GitHub Actions'tan rsync ile deploy yapılamaz; `.github/workflows/frontend-build.yml` yalnız build kontrolü yapar.
 
@@ -16,11 +18,11 @@ Bu dosyadaki adımları operatör Plesk panelinden elle uygular.
 
 **Tools & Settings → Updates → Add/Remove Components → Node.js support** altında Node.js 20 veya üstünü (tercihen 22/24) kur. Plesk Node'u `/opt/plesk/node/<sürüm>/bin` altına koyar; script `PATH`'te node ≥20 yoksa sırayla `/opt/plesk/node/24`, `22`, `20`'yi dener.
 
-Sunucuda `rsync` kurulu olmalı (`rsync --version`). Yoksa script açık bir hata ile durur.
+Sunucuda `git` ve `rsync` kurulu olmalı (`git --version`, `rsync --version`). Yoksa script açık bir hata ile durur.
 
 ### Domain sistem kullanıcısının kabuğu
 
-**Websites & Domains → macsclub.com.tr → Hosting & DNS → Hosting** (veya **Web Hosting Access**) altında sistem kullanıcısının SSH erişimini **`/bin/bash`** yap. `/bin/bash (chrooted)` veya "Forbidden" seçiliyse deployment actions ya hiç çalışmaz ya da chroot içinde `node`/`npm` bulunamaz. Aboneliğin "Management of access to the server over SSH" yetkisi açık olmalı. (SSH portu dışarıya kapalı olsa da bu ayar Plesk içinden çalıştırılan komutlar için gerekir.)
+**Websites & Domains → macsclub.com.tr → Hosting & DNS → Hosting** (veya **Web Hosting Access**) altında sistem kullanıcısının SSH erişimini **`/bin/bash`** yap. `/bin/bash (chrooted)` veya "Forbidden" seçiliyse Scheduled Task (veya Plesk Git deployment actions) ya hiç çalışmaz ya da chroot içinde `node`/`npm`/`git` bulunamaz. Aboneliğin "Management of access to the server over SSH" yetkisi açık olmalı. (SSH portu dışarıya kapalı olsa da bu ayar Plesk içinden çalıştırılan komutlar için gerekir.)
 
 ### Bellek
 
@@ -40,9 +42,13 @@ REACT_APP_MAPBOX_TOKEN=
 # Şu an kodda okunmuyor (shared/config/env.js'te tanımlı); ileride kullanılmak üzere.
 REACT_APP_ENABLE_ANALYTICS=false
 REACT_APP_ENABLE_DEBUG=false
+# Canlıya çıkacak branch (poll-deploy okur). Değiştirmek = bu satırı düzenlemek (bkz. §4).
+MACS_FRONTEND_BRANCH=design/winter
 # Opsiyonel: büyük build'lerde bellek sınırı
 # NODE_OPTIONS=--max-old-space-size=2048
 ```
+
+`MACS_FRONTEND_BRANCH` verilmezse `main` kullanılır. Script bu dosyayı `source` etmeden yalnız `MACS_FRONTEND_*` satırlarını okur; aynı ad ortam değişkeni olarak verilirse o öncelikli olur.
 
 GA4 ölçüm kimliği (`G-…`) kodda sabittir (`frontend/src/shared/analytics/analytics.js`) ve KVKK çerez onayına bağlıdır; env değişkeni gerekmez.
 
@@ -55,53 +61,61 @@ chmod 600 /var/www/vhosts/macsclub.com.tr/private/frontend.env
 
 Script dosya yoksa, `REACT_APP_API_URL` boşsa, sonda `/` varsa veya `http(s)://` ile başlamıyorsa `httpdocs`'a **dokunmadan** durur. Log'a yalnız anahtar adlarını yazar, değerleri (token) yazmaz; dosya herkesçe okunabilirse uyarı verir.
 
-Varsayılan yollar ortam değişkenleriyle değiştirilebilir: `MACS_FRONTEND_ENV_FILE`, `MACS_FRONTEND_TARGET` (varsayılan `httpdocs`), `MACS_FRONTEND_BACKUP_DIR` (varsayılan `private/frontend-previous`), `MACS_FRONTEND_LOCK_FILE`.
+Varsayılan yollar ortam değişkenleriyle değiştirilebilir: `MACS_FRONTEND_ENV_FILE`, `MACS_FRONTEND_TARGET` (varsayılan `httpdocs`), `MACS_FRONTEND_BACKUP_DIR` (varsayılan `private/frontend-previous`), `MACS_FRONTEND_LOCK_FILE`. Poll scripti için: `MACS_FRONTEND_BRANCH`, `MACS_FRONTEND_REPO_URL` (varsayılan `https://github.com/dogualagoz/macs-website.git`), `MACS_FRONTEND_SRC_DIR` (varsayılan `private/macs-website-auto`), `MACS_FRONTEND_STATE_FILE` (varsayılan `private/frontend-deployed-sha`), `MACS_FRONTEND_LOG_FILE` (varsayılan `private/frontend-deploy.log`).
 
-## 3. Plesk Git deposunu ekle
+## 3. Cron ile otomatik deploy (birincil yöntem)
 
-**Websites & Domains → macsclub.com.tr → Git → Add Repository**
+### 3.1 Tek seferlik kurulum (bootstrap)
 
-1. **Remote Git hosting** seç. Repository URL olarak **SSH** adresini gir: `git@github.com:dogualagoz/macs-website.git`.
-2. Plesk bir **SSH public key** gösterir. GitHub'da **repo → Settings → Deploy keys → Add deploy key** ile bu anahtarı ekle; **"Allow write access" işaretsiz** (salt okunur) kalsın.
-3. **Deployment mode: Automatic.**
-4. **Deployment path / Server path:** `private/macs-website-src` (tam yol `/var/www/vhosts/macsclub.com.tr/private/macs-website-src`).
+Cron komutu kaynak klonundaki scripti çalıştıracağı için klon önce elle oluşturulmalıdır (yumurta-tavuk). **Plesk → Websites & Domains → macsclub.com.tr → SSH Terminal**'de (domain kullanıcısıyla):
 
-   > **Deployment path kesinlikle `httpdocs` (veya altı) OLMAMALI.** Plesk varsayılan olarak `httpdocs` önerir. Orada kalırsa repo'nun tamamı — `backend/`, `backend-ts/`, SQL dökümleri, scriptler, git geçmişi — web'den indirilebilir hale gelir. Script de repo `httpdocs` içindeyse çalışmayı reddeder.
+```sh
+git clone --branch design/winter https://github.com/dogualagoz/macs-website.git /var/www/vhosts/macsclub.com.tr/private/macs-website-auto \
+  && bash /var/www/vhosts/macsclub.com.tr/private/macs-website-auto/scripts/plesk-poll-deploy.sh --force
+```
 
-5. **Branch:** canlıya çıkacak branch (`main` veya `design/winter`).
-6. **Enable additional deployment actions** kutusunu işaretle ve komut olarak gir:
+> `main`'de bu scriptler henüz yoksa (`design/winter` canlıya alınıyorsa) klonu **mutlaka scriptleri içeren branch'ten** (`--branch design/winter`) yap. `main`'e merge edildikten sonra `main` kullanılabilir. Çıktıda `BASARILI: … yayinlandi.` satırını gör.
 
-   ```sh
-   bash scripts/plesk-deploy-frontend.sh
-   ```
+Klon dizini kesinlikle `httpdocs` (veya altı) olmamalı; script de bu durumda çalışmayı reddeder (ve tersi: `httpdocs` klonun içindeyse `git clean` yayını silerdi, bu da reddedilir).
 
-   Plesk deployment actions'ı deployment dizininde (`private/macs-website-src`) çalıştırır; script repo kökünü kendi konumundan bulduğu için çalışma dizininden bağımsızdır. Plesk sürümün farklı bir dizinde çalıştırıyorsa mutlak yolu kullan:
+### 3.2 Scheduled Task
 
-   ```sh
-   bash /var/www/vhosts/macsclub.com.tr/private/macs-website-src/scripts/plesk-deploy-frontend.sh
-   ```
+**Websites & Domains → macsclub.com.tr → Scheduled Tasks → Add Task**:
 
-7. Kaydet, ardından **Pull now** / **Deploy now** ile ilk deploy'u çalıştır ve çıktıda `BASARILI: branch …, commit …` satırını gör.
+- **Task type:** Run a command
+- **Command:** `bash /var/www/vhosts/macsclub.com.tr/private/macs-website-auto/scripts/plesk-poll-deploy.sh`
+- **Run:** Cron style → `*/5 * * * *` (her 5 dakikada)
+- **Run as:** domain sistem kullanıcısı (§1'deki shell `/bin/bash` olmalı; `root` seçme)
+- Çıktı bildirimi: değişiklik yokken script **hiçbir şey yazmaz**; e-posta yalnız deploy/hata olduğunda gelir ("Send notification" için *Errors only* veya *Non-empty output* uygundur).
 
-> Script deployment actions'ın çalıştırdığı branch'te bulunmalıdır. `design/winter` canlıya alınacaksa bu commit (script + `.htaccess`) o branch'e de merge edilmiş olmalı; aksi halde komut "No such file" ile düşer.
+Her tick'te script önce `git ls-remote` ile (ucuz) SHA karşılaştırır; üst üste binen çalışmalar kilitle ("Baska bir poll/deploy suruyor; atlandi") hemen çıkar.
 
-## 4. GitHub webhook
+> Cron, scripti klondan çalıştırır ve klon her deploy'da güncellenir; yani script de canlı branch'in kendi sürümüdür. Bu kabul edilebilir: script kendini `main()` içinde yükleyip çalıştığı için çalışırken dosyanın değişmesi sorun çıkarmaz. Branch'te `scripts/plesk-deploy-frontend.sh` yoksa deploy net bir hatayla düşer.
 
-Plesk Git deposu ayarlarında **Webhook URL** görünür. GitHub'da **repo → Settings → Webhooks → Add webhook**:
+### 3.3 Hata durumu
 
-- **Payload URL:** Plesk'in verdiği URL
-- **Content type:** `application/json`
-- **Events:** "Just the push event"
+Build/deploy düşerse `httpdocs`'a dokunulmaz, durum dosyası (`private/frontend-deployed-sha`) güncellenmez ve başarısız SHA `private/frontend-deployed-sha.failed`'a yazılır. Sonraki tick'ler aynı SHA'yı **yeniden build etmez** (sessizce atlar). Yeni bir commit gelince atlama otomatik kalkar. Aynı SHA'yı elle yeniden denemek için `--force` (bkz. §5). Fetch/ağ hataları SHA'yı "bozuk" işaretlemez; sonraki tick yeniden dener.
 
-Her push Plesk'i tetikler. Seçili olmayan bir branch'e push da çekme + build'i tetikleyebilir; bu durumda aynı commit yeniden yayınlanır (zararsız, yalnız birkaç dakika CPU). Üst üste gelen deploy'lar kilitle (`flock`, yoksa `mkdir`) engellenir: ikincisi "Baska bir frontend deploy'u suruyor" ile çıkar; son değişiklik bir sonraki push/Pull now ile gelir.
+Log: `private/frontend-deploy.log` (append; boyutu büyürse elle temizle).
 
-## 5. Canlı branch'i değiştirmek
+## 4. Canlı branch'i değiştirmek
 
-Vercel'deki "production branch" karşılığı: **Git → depo ayarları → Branch** değerini değiştir (ör. `main` → `design/winter`), kaydet, **Pull now**. Deployment actions otomatik çalışır.
+Vercel'deki "production branch" karşılığı: `private/frontend.env` içindeki **`MACS_FRONTEND_BRANCH=`** satırını düzenle (ör. `design/winter` → `main`), kaydet. **Bir sonraki cron tick'inde** (en geç 5 dk) yeni branch çekilip yayınlanır; hemen istersen §5. Seçilen branch'te `scripts/plesk-deploy-frontend.sh` bulunmalıdır.
+
+## 5. Elle anında deploy
+
+- **Scheduled Tasks → görevin yanında Run Now**, veya
+- SSH Terminal'de (domain kullanıcısı):
+
+  ```sh
+  bash /var/www/vhosts/macsclub.com.tr/private/macs-website-auto/scripts/plesk-poll-deploy.sh --force
+  ```
+
+  `--force`: SHA aynı olsa da veya "bozuk" işaretli olsa da yeniden build eder. `--verbose`: değişiklik yokken de tek satır yazar.
 
 ## 6. Yayın nasıl yapılır / geri alma
 
-Script sırasıyla:
+Deploy scripti sırasıyla:
 
 1. Build eder. Build hatasında `httpdocs`'a hiç dokunulmaz.
 2. `build/index.html` ve `build/static/js` varlığını kontrol eder.
@@ -110,13 +124,13 @@ Script sırasıyla:
 
 Plesk'e ait dosyalar silinmez: `.well-known/` (Let's Encrypt), `.user.ini`, `.htpasswd`, `plesk-stat/`, `webstat*/`, `cgi-bin/`, `error_docs/` vb.
 
-**Geri alma** (SSH portu kapalı olduğu için **Plesk → Websites & Domains → macsclub.com.tr → SSH Terminal** eklentisinden, domain kullanıcısıyla):
+**Geri alma** (SSH Terminal'den, domain kullanıcısıyla):
 
 ```sh
-bash /var/www/vhosts/macsclub.com.tr/private/macs-website-src/scripts/plesk-deploy-frontend.sh --rollback
+bash /var/www/vhosts/macsclub.com.tr/private/macs-website-auto/scripts/plesk-deploy-frontend.sh --rollback
 ```
 
-Yalnız **bir önceki** yayın saklanır. Geri aldıktan sonra Plesk'te otomatik deploy açık kalırsa bir sonraki push hatalı sürümü tekrar yayınlar: ya hatayı düzelten commit'i push'la ya da geçici olarak Deployment mode'u Manual yap.
+Yalnız **bir önceki** yayın saklanır. Geri alma, durum dosyasını (`frontend-deployed-sha`) değiştirmez: uzak SHA hâlâ "yayında" sayıldığı için cron geri alınan sürümün üstüne aynı commit'i **yeniden yayınlamaz**. Ancak bu commit'ten farklı yeni bir SHA (ör. hatayı düzelten commit) gelince normal akış devam eder. Hatalı commit'in tekrar yayınlanmasını önlemek için: ya düzeltme commit'i push'la, ya `MACS_FRONTEND_BRANCH`'i başka bir (sağlam) branch'e çevir, ya da Scheduled Task'ı geçici olarak kapat. (Başarısız deploy'da ise bozuk SHA `.failed` ile otomatik atlanır, bkz. §3.3.)
 
 ## 7. Apache / nginx
 
@@ -147,3 +161,11 @@ Yalnız **bir önceki** yayın saklanır. Geri aldıktan sonra Plesk'te otomatik
 - [ ] Repo public değil: `curl -sI https://macsclub.com.tr/backend/` ve `curl -sI https://macsclub.com.tr/scripts/plesk-deploy-frontend.sh` → 200 dönmemeli (SPA fallback'in döndürdüğü `index.html` hariç; içerik HTML olmalı, script/kod olmamalı).
 
 Doğrulama tamamlandıktan sonra eski Vercel projesinin domain bağlantısı ve Git entegrasyonu kaldırılabilir.
+
+## 9. (Opsiyonel) Plesk Git eklentisi + webhook
+
+Bu yöntem **çalışmadı**: GitHub, Plesk webhook URL'sine (port 8443) ulaşamıyor ("failed to connect to host"). Port açılabilirse veya başka bir tetikleyici bulunursa kullanılabilir; aksi halde gerekmez.
+
+- Plesk Git'te daha önce bir depo eklendiyse **kaldır** (Git → depo → Remove) veya **Deployment mode: Manual** yap. Aksi halde Plesk Git ile cron **çifte build** üretir.
+- **İki otomatik yöntemi birlikte çalıştırma.** Plesk Git kalacaksa Scheduled Task'ı kapat; "Additional deployment actions" komutu `bash scripts/plesk-deploy-frontend.sh` olur (deployment path'i yine `httpdocs` dışında, ör. `private/macs-website-src`, olmalı).
+- Plesk Git yönteminde canlı branch Git → depo ayarlarından değiştirilir ve geri almada otomatik deploy'u Manual'e almak gerekir.

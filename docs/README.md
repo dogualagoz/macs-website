@@ -41,7 +41,7 @@ MACS Kulübü Web Sitesi, Eskişehir Osmangazi Üniversitesi Matematik ve Bilgis
 - **İkonlar**: Lucide React 0.544.0
 - **Styling**: Custom CSS + CSS Modules
 - **Build**: Create React App
-- **Deploy**: Plesk Git (sunucuda build) — [deploy/plesk/FRONTEND.md](../deploy/plesk/FRONTEND.md)
+- **Deploy**: Plesk Scheduled Task ile polling (sunucuda build) — [deploy/plesk/FRONTEND.md](../deploy/plesk/FRONTEND.md)
 
 ### Backend
 - **Framework**: FastAPI 0.110.0
@@ -191,8 +191,8 @@ Detaylı şema için [DOCUMENTATION.md](docs/DOCUMENTATION.md) dosyasına bakın
 
 ## 🌐 Deployment
 
-### Frontend (Plesk Git)
-- GitHub push → webhook → Plesk Git seçili branch'i çeker → `scripts/plesk-deploy-frontend.sh` sunucuda build alıp `httpdocs`'a yayınlar
+### Frontend (Plesk, cron polling)
+- Plesk Scheduled Task her 5 dk `scripts/plesk-poll-deploy.sh` ile canlı branch'in (`MACS_FRONTEND_BRANCH`) uzak SHA'sına bakar; değiştiyse `scripts/plesk-deploy-frontend.sh` sunucuda build alıp `httpdocs`'a yayınlar (webhook kullanılmaz)
 - Domain: macsclub.com.tr
 - Build env değişkenleri (`REACT_APP_*`) sunucuda `private/frontend.env` dosyasında durur
 - Ayrıntılar: [deploy/plesk/FRONTEND.md](../deploy/plesk/FRONTEND.md)
