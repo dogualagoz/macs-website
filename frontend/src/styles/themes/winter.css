@@ -1,0 +1,1250 @@
+/* ===================================================================
+   Kis sezon temasi: "ASCII kis" (sadece design/winter branch'i)
+
+   Her tema kurali :root[data-theme="winter"] ile basliyor. Ozniteligi
+   WinterLayer basiyor; admin ve login'de kaldiriyor. Bu on ek (0,2,0)
+   ozgulluk ekliyor, boylece bu dosya bilesen CSS'lerinden once yuklense de
+   onlari eziyor. Yilbasi penceresi [data-newyear] ile isaretli; WinterLayer
+   onu 7 Ocak 2027 00:00'da (Istanbul) kendiliginden kaldiriyor.
+
+   .wt-* siniflari yalnizca kis bilesenlerinde var, o bilesenler de yalnizca
+   temali sayfalarda render ediliyor; onlarda on ek yok.
+
+   Susler monospace karakterlerden: buz tonlari (#e0f2fe, #bae6fd) degisen
+   opaklikta, kehribar (#fbbf24) yalnizca suslerde. Web fontu yuklenmiyor.
+   =================================================================== */
+
+:root[data-theme="winter"] {
+  --wt-night: #0b1d38;
+  --wt-night-2: #10284a;
+  --wt-night-3: #17365f;
+  --wt-ground: #081629;
+  --wt-ice: #7dd3fc;
+  --wt-ice-hot: #bae6fd;
+  --wt-frost-ink: #e0f2fe;
+  --wt-amber: #fbbf24;
+  /* Beyaz uzerinde 4.1:1, gece mavisi uzerinde 4.1:1: odak halkasi iki
+     zeminde de seciliyor. */
+  --wt-ice-mid: #0284c7;
+  /* Beyaz metinle 5.9:1; kucuk yazili rozet ve butonlar bunu kullaniyor. */
+  --wt-ice-deep: #0369a1;
+  --wt-snow: #f4f9ff;
+  --wt-snow-muted: #c3d5ea;
+  --wt-frost: 0 0 0 1px rgba(186, 230, 253, 0.7), 0 0 18px rgba(125, 211, 252, 0.55);
+  --wt-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Sitenin kendi token'lari: bunlari kullanan her yer otomatik donusuyor. */
+  --brand: var(--wt-night);
+  --navy-900: var(--wt-night);
+  --navy-800: var(--wt-night-2);
+  --navy-700: #1b2d4d;
+  --accent: var(--wt-ice-mid);
+  --text-on-dark-muted: var(--wt-snow-muted);
+
+  /* Tailwind macs-* renkleri (tailwind.config.js, "R G B" kanallari). */
+  --macs-navy-900: 11 29 56;
+  --macs-navy-800: 16 40 74;
+  --macs-navy-700: 27 45 77;
+  /* DEFAULT koyu zeminde metin (Projeler basligi), 500+ beyaz metinli zemin.
+     500 bilerek koyu (sky-700): uzerindeki beyaz metin 5.9:1 (Projeler sekme
+     hapi), accent-100 metin 5.2:1 (Projelere Katil karti, 500 -> 700
+     gradyanin en acik ucu). Merdiven bir basamak kaydi. */
+  --macs-accent: 125 211 252;
+  --macs-accent-50: 240 249 255;
+  --macs-accent-100: 224 242 254;
+  --macs-accent-300: 125 211 252;
+  --macs-accent-400: 56 189 248;
+  --macs-accent-500: 3 105 161;
+  --macs-accent-600: 7 89 133;
+  --macs-accent-700: 12 74 110;
+  --macs-accent-900: 8 47 73;
+}
+
+:root[data-theme="winter"] ::selection {
+  background: rgba(125, 211, 252, 0.4);
+}
+
+.wt-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------
+   Header: gece mavisi, susleme yok; yalniz 1px buz tonlu alt kenar.
+   --------------------------------------------------------------- */
+
+:root[data-theme="winter"] .header {
+  /* Acik sayfalarda header beyaz zeminin ustunde kaliyor; daha saydam
+     olunca griye donuyor. */
+  --header-bg: rgba(11, 29, 56, 0.95);
+  --header-text: var(--wt-snow);
+  --header-border: rgba(186, 230, 253, 0.16);
+  --header-logo-filter: none;
+}
+
+:root[data-theme="winter"] .header.header-scrolled {
+  --header-bg: rgba(11, 29, 56, 0.9);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-theme="winter"] .header .nav-menu a:hover {
+  color: #ffffff;
+  background-color: rgba(125, 211, 252, 0.16);
+}
+
+:root[data-theme="winter"] .header .JoinUs {
+  background-color: var(--wt-ice-hot);
+  border-color: var(--wt-ice-hot);
+  color: var(--wt-night);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+:root[data-theme="winter"] .header .JoinUs:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: var(--wt-night);
+  box-shadow: var(--wt-frost);
+}
+
+:root[data-theme="winter"] .header .menu-icon img,
+:root[data-theme="winter"] .header .close-icon {
+  filter: brightness(0) invert(1) !important;
+}
+
+/* header.css mobil cekmecede !important kullaniyor. */
+:root[data-theme="winter"] .header .r-navbar {
+  background: var(--wt-night) !important;
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme="winter"] .header .r-navbar ul li a {
+  color: var(--wt-snow) !important;
+}
+
+:root[data-theme="winter"] .header .r-navbar ul li a:hover {
+  background-color: rgba(125, 211, 252, 0.16);
+}
+
+/* ---------------------------------------------------------------
+   Hero: gece mavisi, canvas'ta ASCII kar, terminal geri sayim
+   --------------------------------------------------------------- */
+
+:root[data-theme="winter"] .hero {
+  /* Geri sayim icerigi uzatti; dikey ortalanan icerik sabit header'in
+     altina girmesin. Hero gerekirse uzuyor (min-height). */
+  padding-top: calc(2rem + 72px);
+}
+
+@media (max-width: 999px) {
+  :root[data-theme="winter"] .hero {
+    padding-top: calc(1.5rem + 64px);
+  }
+}
+
+:root[data-theme="winter"] .hero-background-image {
+  filter: blur(4px) brightness(0.62) saturate(0.55);
+}
+
+:root[data-theme="winter"] .hero-overlay {
+  background:
+    radial-gradient(ellipse 85% 50% at 50% -12%, rgba(125, 211, 252, 0.18), transparent 70%),
+    linear-gradient(
+      180deg,
+      rgba(11, 29, 56, 0.7) 0%,
+      rgba(14, 36, 68, 0.78) 55%,
+      rgba(11, 29, 56, 0.94) 100%
+    );
+}
+
+:root[data-theme="winter"] .hero-title {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+:root[data-theme="winter"] .hero-subtitle {
+  color: #e6f2fd;
+}
+
+:root[data-theme="winter"] .hero-btn--primary {
+  background: var(--wt-ice-hot);
+  color: var(--wt-night);
+}
+
+:root[data-theme="winter"] .hero-btn--primary:hover {
+  background: #ffffff;
+  box-shadow: var(--wt-frost);
+}
+
+:root[data-theme="winter"] .hero-btn--ghost {
+  color: var(--wt-snow);
+  border-color: rgba(224, 242, 254, 0.6);
+}
+
+:root[data-theme="winter"] .hero-btn--ghost:hover {
+  border-color: var(--wt-ice-hot);
+  background: rgba(125, 211, 252, 0.12);
+  box-shadow: var(--wt-frost);
+}
+
+.wt-hero {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.wt-hero__snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------------------------------------------------------------
+   Terminal penceresi (geri sayim ve 404 ortak)
+   --------------------------------------------------------------- */
+
+.wt-term {
+  max-width: 100%;
+  overflow: hidden;
+  text-align: left;
+  font-family: var(--wt-mono);
+  color: var(--wt-frost-ink);
+  background: rgba(8, 22, 45, 0.62);
+  border: 1px solid rgba(186, 230, 253, 0.22);
+  border-radius: 10px;
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.wt-term__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(186, 230, 253, 0.12);
+}
+
+.wt-term__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(186, 230, 253, 0.26);
+}
+
+.wt-term__title {
+  flex: 1;
+  /* Noktalar kadar sag bosluk: baslik pencerenin ortasinda dursun. */
+  padding-right: 39px;
+  font-size: 11px;
+  line-height: 1;
+  text-align: center;
+  color: rgba(186, 230, 253, 0.5);
+}
+
+.wt-term__body {
+  padding: 14px 18px 16px;
+}
+
+.wt-term__prompt,
+.wt-term__line {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--wt-frost-ink);
+}
+
+.wt-term__prompt {
+  margin-bottom: 14px;
+  white-space: nowrap;
+}
+
+.wt-term__line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.wt-term__line--error {
+  color: rgba(186, 230, 253, 0.72);
+}
+
+.wt-term__ps1 {
+  color: rgba(186, 230, 253, 0.5);
+}
+
+.wt-term__cursor {
+  display: inline-block;
+  margin-left: 0.4em;
+  color: var(--wt-ice-hot);
+  animation: wt-blink 1.1s steps(1, end) infinite;
+}
+
+@keyframes wt-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Yilbasi geri sayimi: CTA ile rozetlerin arasinda kucuk terminal
+   --------------------------------------------------------------- */
+
+.wt-newyear {
+  /* Buyuk rakamlarin karakter boyu. Satir 59 karakter (4 grup x 11 +
+     3 iki nokta x 5 = 59ch, ~0.62em/ch -> ~36.6em) + pencere bosluklari;
+     dar ekranda viewport'a gore kuculuyor, yatay kaydirma olmuyor. */
+  --wt-big: min(13px, calc((100vw - 6.5rem) / 37));
+  margin-top: 1.75rem;
+  display: flex;
+  justify-content: center;
+}
+
+.wt-term__out {
+  display: flex;
+  justify-content: center;
+}
+
+.wt-term__groups {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.wt-term__group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.wt-term__big {
+  margin: 0;
+  font-family: var(--wt-mono);
+  font-size: var(--wt-big);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0;
+  white-space: pre;
+  color: var(--wt-frost-ink);
+  text-shadow: 0 0 12px rgba(125, 211, 252, 0.25);
+}
+
+.wt-term__colon {
+  display: block;
+  color: rgba(186, 230, 253, 0.45);
+  text-shadow: none;
+}
+
+.wt-term__big--year {
+  --wt-big: min(18px, calc((100vw - 4.75rem) / 16.5));
+  padding: 2px 6px 4px;
+}
+
+.wt-term__label {
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: rgba(186, 230, 253, 0.6);
+}
+
+.wt-term__compact {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .wt-newyear {
+    margin-top: 1.25rem;
+  }
+
+  .wt-term__body {
+    padding: 12px 14px 14px;
+  }
+
+  .wt-term__prompt {
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+
+  .wt-term__big,
+  .wt-term__groups {
+    display: none;
+  }
+
+  .wt-term__compact {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    font-family: var(--wt-mono);
+    color: var(--wt-frost-ink);
+  }
+
+  .wt-term__compact-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .wt-term__compact-val {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--wt-frost-ink);
+    text-shadow: 0 0 12px rgba(125, 211, 252, 0.25);
+  }
+
+  .wt-term__compact-sep {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: pre;
+    color: rgba(186, 230, 253, 0.45);
+  }
+
+  .wt-term__compact--year {
+    display: block;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.12em;
+    color: var(--wt-frost-ink);
+    text-shadow: 0 0 12px rgba(125, 211, 252, 0.25);
+    padding: 4px 8px;
+  }
+
+  .wt-term__label {
+    font-size: 10px;
+  }
+}
+
+/* Yilbasi aninda bir kez: ASCII havai fisek. Header'in altinda kaliyor. */
+.wt-fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: calc(var(--z-nav) - 2);
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------
+   Lacivert yuzeyler -> gece mavisi
+   --------------------------------------------------------------- */
+
+:root[data-theme="winter"] .bg-\[\#07132b\] {
+  background-color: var(--wt-night);
+}
+
+:root[data-theme="winter"] .bg-\[\#07132b\]\/70 {
+  background-color: rgba(11, 29, 56, 0.7);
+}
+
+:root[data-theme="winter"] .from-\[\#07132b\] {
+  --tw-gradient-from: var(--wt-night) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(11 29 56 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+:root[data-theme="winter"] .about-hero,
+:root[data-theme="winter"] .about-stats,
+:root[data-theme="winter"] .about-intro-logo,
+:root[data-theme="winter"] .value-icon-wrapper,
+:root[data-theme="winter"] .team-avatar,
+:root[data-theme="winter"] .skeleton-band,
+:root[data-theme="winter"] .sponsors-hero {
+  background: linear-gradient(135deg, var(--wt-night) 0%, var(--wt-night-2) 55%, var(--wt-night-3) 100%);
+}
+
+:root[data-theme="winter"] .text-gradient {
+  background: linear-gradient(135deg, var(--wt-ice) 0%, #e0f2fe 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+:root[data-theme="winter"] .sponsors-split,
+:root[data-theme="winter"] .split-panel__logo--placeholder,
+:root[data-theme="winter"] .sponsors-view-toggle__btn--active,
+:root[data-theme="winter"] .sponsors-map__marker,
+:root[data-theme="winter"] .sponsors-sidebar__item--active,
+:root[data-theme="winter"] .sponsors-sidebar__item-avatar,
+:root[data-theme="winter"] .sponsor-popup__btn,
+:root[data-theme="winter"] .sponsor-modal__btn,
+:root[data-theme="winter"] .First-button-sign,
+:root[data-theme="winter"] .error-boundary__actions button {
+  background: var(--wt-night);
+}
+
+:root[data-theme="winter"] .sponsor-popup__btn:hover,
+:root[data-theme="winter"] .sponsor-modal__btn:hover {
+  background: var(--wt-night-3);
+}
+
+:root[data-theme="winter"] .sponsor-card__header,
+:root[data-theme="winter"] .sponsor-modal__header,
+:root[data-theme="winter"] .sponsor-popup__avatar--placeholder {
+  background: linear-gradient(to bottom right, var(--wt-night), var(--wt-night-3), #24507f);
+}
+
+:root[data-theme="winter"] .team-plate__id {
+  background: linear-gradient(180deg,
+    rgba(11, 29, 56, 0) 0%, rgba(11, 29, 56, 0.55) 46%, rgba(11, 29, 56, 0.95) 100%);
+}
+
+/* Projeler'deki pembe isiltiler (aktif filtre, detay butonu). */
+:root[data-theme="winter"] .shadow-\[0_0_20px_rgba\(242\2c 49\2c 124\2c 0\.45\)\] {
+  --tw-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+:root[data-theme="winter"] .shadow-\[0_0_20px_rgba\(242\2c 49\2c 124\2c 0\.35\)\] {
+  --tw-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+/* Projeler'deki "One Cikan" rozeti pembe yerine koyu buz mavisi. */
+:root[data-theme="winter"] .First-come-span {
+  background: var(--wt-ice-deep);
+  color: #ffffff;
+}
+
+/* Sponsorluk tam ekran panelindeki "asagi kaydir" isareti. */
+:root[data-theme="winter"] .sponsors-split__cue:focus-visible {
+  outline-color: var(--wt-ice);
+}
+
+:root[data-theme="winter"] .sponsors-split__cue:hover .sponsors-split__cue-icon {
+  border-color: rgba(125, 211, 252, 0.6);
+  background: rgba(125, 211, 252, 0.18);
+}
+
+/* GradientBackground (Projeler zemini) stilini inline veriyor; ezmek icin
+   !important sart. Pembe/mavi isimalar buz mavisi/gece mavisine. Gren
+   katmani burada tekrarlanmadi: cssnano'nun SVG kucultmesi feTurbulence
+   filtresini siliyor. Bilesenin ayrica cizdigi inline <svg> gren duruyor. */
+:root[data-theme="winter"] .macs-shimmer-base {
+  background-color: var(--wt-night) !important;
+  background-image:
+    radial-gradient(1000px 620px at 50% -120px, rgba(125, 211, 252, 0.3) 0%, rgba(125, 211, 252, 0) 70%),
+    radial-gradient(820px 600px at 88% 300px, rgba(99, 102, 241, 0.18) 0%, rgba(99, 102, 241, 0) 70%),
+    radial-gradient(780px 560px at 6% 420px, rgba(56, 189, 248, 0.16) 0%, rgba(56, 189, 248, 0) 70%),
+    radial-gradient(1000px 560px at 50% 58%, rgba(186, 230, 253, 0.08) 0%, rgba(186, 230, 253, 0) 70%) !important;
+  background-size: auto !important;
+  background-blend-mode: normal !important;
+}
+
+/* Sayfa sonu cagri butonlari: buz mavisi, hover'da buz isiltisi. */
+:root[data-theme="winter"] .cta-button,
+:root[data-theme="winter"] .sponsors-cta__btn {
+  background: var(--wt-ice-hot);
+  color: var(--wt-night);
+}
+
+:root[data-theme="winter"] .cta-button:hover,
+:root[data-theme="winter"] .sponsors-cta__btn:hover {
+  background: #ffffff;
+  box-shadow: var(--wt-frost);
+}
+
+:root[data-theme="winter"] .macs-btn:hover,
+:root[data-theme="winter"] .cookie-consent__button:hover,
+:root[data-theme="winter"] .footer-cookie-button:hover {
+  box-shadow: var(--wt-frost);
+}
+
+/* Koyu zeminde odak halkasi acik buz mavisi. */
+:root[data-theme="winter"] .cookie-consent:focus-visible,
+:root[data-theme="winter"] .cookie-consent__button:focus-visible,
+:root[data-theme="winter"] .footer :focus-visible,
+:root[data-theme="winter"] .header :focus-visible {
+  outline-color: var(--wt-ice);
+}
+
+/* ---------------------------------------------------------------
+   Yukleme gostergeleri
+   --------------------------------------------------------------- */
+
+:root[data-theme="winter"] .spinner {
+  --spinner-color: var(--wt-ice);
+}
+
+:root[data-theme="winter"] .loader-light {
+  --spinner-color: var(--wt-ice-deep);
+}
+
+:root[data-theme="winter"] .loader-dark {
+  background-color: var(--wt-night);
+}
+
+/* ---------------------------------------------------------------
+   Footer + ustunde ASCII manzara
+   --------------------------------------------------------------- */
+
+:root[data-theme="winter"] .footer {
+  background-color: var(--wt-ground);
+}
+
+:root[data-theme="winter"] .footer-divider {
+  background-color: rgba(224, 242, 254, 0.1);
+}
+
+:root[data-theme="winter"] .footer-section p,
+:root[data-theme="winter"] .footer-links a,
+:root[data-theme="winter"] .contact-item span {
+  color: var(--wt-snow-muted);
+}
+
+:root[data-theme="winter"] .footer-links a:hover {
+  color: var(--wt-ice);
+}
+
+.wt-scene {
+  position: relative;
+  /* Projeler sayfasinda footer canli shader'in ustunde (z-index 1). */
+  z-index: 1;
+  /* .app sabit yukseklikli flex sutunu; overflow:hidden min-height'i 0'a
+     indiriyor, kuculmesin. */
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: clamp(20px, 2.5vw, 40px);
+  background: linear-gradient(180deg, var(--wt-night) 0%, #0a1a33 55%, var(--wt-ground) 100%);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Sahne sabit genislikte (168 sutun); genis ekranda ortalaniyor, dar ekranda
+   ortasi (en zengin kisim) kaliyor. Kenarlar yumusak kayboluyor. */
+.wt-scene__art {
+  flex: none;
+  font-size: clamp(11px, 0.9vw, 14px);
+  line-height: 1.25;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+/* ---------------------------------------------------------------
+   Ortak ASCII sanati (AsciiArt): tonlar ve parilti
+   Koyu zemin varsayilan; .wt-art--light acik zeminde lacivert tonlar.
+   --------------------------------------------------------------- */
+
+.wt-art {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+  font-family: var(--wt-mono);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0;
+  white-space: pre;
+  text-align: left;
+  color: rgba(186, 230, 253, 0.6);
+  pointer-events: none;
+  user-select: none;
+}
+
+.wt-art__tree { color: rgba(186, 230, 253, 0.85); }
+.wt-art__trunk { color: rgba(186, 230, 253, 0.5); }
+.wt-art__snow { color: var(--wt-frost-ink); }
+.wt-art__drift { color: rgba(186, 230, 253, 0.55); }
+.wt-art__sky { color: rgba(224, 242, 254, 0.42); }
+.wt-art__hill { color: rgba(186, 230, 253, 0.5); }
+.wt-art__ground { color: rgba(186, 230, 253, 0.3); }
+.wt-art__wire { color: rgba(186, 230, 253, 0.85); }
+.wt-art__snowman { color: var(--wt-frost-ink); }
+.wt-art__carrot { color: var(--wt-amber); }
+.wt-art__cabin { color: rgba(186, 230, 253, 0.78); }
+.wt-art__deer { color: rgba(224, 242, 254, 0.8); }
+.wt-art__sled { color: rgba(248, 113, 113, 0.82); }
+.wt-art__gift-r { color: rgba(248, 113, 113, 0.85); }
+.wt-art__gift-g { color: rgba(134, 239, 172, 0.8); }
+.wt-art__gift-a { color: rgba(251, 191, 36, 0.8); }
+.wt-art__ribbon { color: var(--wt-amber); }
+
+.wt-art__moon {
+  color: rgba(253, 230, 138, 0.9);
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+}
+
+.wt-art__twinkle {
+  color: var(--wt-frost-ink);
+  opacity: 0.3;
+  animation: wt-twinkle 4.8s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.83s);
+}
+
+.wt-art__star {
+  color: var(--wt-amber);
+  text-shadow: 0 0 8px rgba(251, 191, 36, 0.7);
+  animation: wt-glow 2.8s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.37s);
+}
+
+.wt-art__orn-a,
+.wt-art__orn-r,
+.wt-art__orn-g {
+  animation: wt-glow 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.47s);
+}
+
+.wt-art__orn-a { color: var(--wt-amber); text-shadow: 0 0 6px rgba(251, 191, 36, 0.55); }
+.wt-art__orn-r { color: #f87171; text-shadow: 0 0 6px rgba(248, 113, 113, 0.5); }
+.wt-art__orn-g { color: #86efac; text-shadow: 0 0 6px rgba(134, 239, 172, 0.45); }
+
+/* Kulube penceresi: sicak, yavas titreyen isik. */
+.wt-art__window {
+  color: var(--wt-amber);
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.8);
+  animation: wt-flicker 5.2s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -1.3s);
+}
+
+/* Baca dumani: hucreler sirayla sonup yaniyor, yukselir gibi. */
+.wt-art__smoke {
+  color: rgba(224, 242, 254, 0.7);
+  opacity: 0.2;
+  animation: wt-smoke 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.45s);
+}
+
+.wt-art--light .wt-art__tree { color: rgba(3, 105, 161, 0.85); }
+.wt-art--light .wt-art__trunk { color: rgba(11, 29, 56, 0.5); }
+.wt-art--light .wt-art__snow { color: rgba(2, 132, 199, 0.9); }
+.wt-art--light .wt-art__drift { color: rgba(3, 105, 161, 0.5); }
+.wt-art--light .wt-art__twinkle { color: var(--wt-ice-mid); }
+.wt-art--light .wt-art__star,
+.wt-art--light .wt-art__orn-a { color: #f59e0b; text-shadow: none; }
+.wt-art--light .wt-art__orn-r { color: #ef4444; text-shadow: none; }
+.wt-art--light .wt-art__orn-g { color: #22c55e; text-shadow: none; }
+
+@keyframes wt-twinkle {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes wt-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes wt-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 0.72;
+  }
+  55% {
+    opacity: 0.95;
+  }
+  70% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes wt-smoke {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  45% {
+    opacity: 0.8;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Site geneli kar (GlobalSnow): sabit, tam ekran canvas. Sayfa
+   zeminlerinin ustunde; cerez bandi ve header'in altinda.
+   --------------------------------------------------------------- */
+
+.wt-snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-nav) - 3);
+  pointer-events: none;
+}
+
+.wt-snowfall__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------------------------------------------------------------
+   Header susu (WinterGarland): header'in alt kenarindan sarkiyor.
+   Genisligi header kutusundan (left/right: 0); pill halinde yuvarlak
+   uclarin icinden basliyor.
+   --------------------------------------------------------------- */
+
+.wt-garland {
+  position: absolute;
+  top: calc(100% - 4px);
+  left: 0;
+  right: 0;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  transition: left var(--header-motion, 0.45s) var(--header-ease, ease),
+    right var(--header-motion, 0.45s) var(--header-ease, ease);
+}
+
+.wt-garland__art,
+.wt-garland__probe {
+  font-family: var(--wt-mono);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.wt-garland__art {
+  /* Beyaz bolumun ustune sarkinca da secilsin: ince lacivert hale. */
+  text-shadow: 0 0 2px rgba(11, 29, 56, 0.95), 0 1px 4px rgba(11, 29, 56, 0.55);
+}
+
+.wt-garland__art .wt-art__star,
+.wt-garland__art .wt-art__orn-a,
+.wt-garland__art .wt-art__orn-r,
+.wt-garland__art .wt-art__orn-g {
+  text-shadow: 0 0 2px rgba(11, 29, 56, 0.95), 0 0 7px currentColor;
+}
+
+.wt-garland__probe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  white-space: pre;
+  letter-spacing: 0;
+}
+
+@media (min-width: 1000px) {
+  .header-scrolled .wt-garland {
+    left: 22px;
+    right: 22px;
+  }
+}
+
+@media (max-width: 999px) {
+  .wt-garland__art,
+  .wt-garland__probe {
+    font-size: 12px;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Sayfa basligi susleri (AsciiPageDecor, AsciiSnowCap, AsciiDivider)
+   --------------------------------------------------------------- */
+
+/* PageHero'nun sabit header icin biraktigi ust bosluk: beyaz serit
+   yerine bandin gece mavisi; header susu bosluga sarkiyor. */
+:root[data-theme="winter"] .page-hero {
+  background: var(--wt-night);
+}
+
+/* Susun yerlestigi hero bantlari: icerik susun ustunde. */
+:root[data-theme="winter"] .sponsors-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+:root[data-theme="winter"] .sponsors-hero__content {
+  position: relative;
+  z-index: 1;
+}
+
+.wt-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (min-width: 1024px) {
+  .wt-decor {
+    display: block;
+  }
+}
+
+.wt-decor__art {
+  position: absolute;
+  bottom: 0;
+  font-size: clamp(11px, 0.92vw, 14px);
+  line-height: 1.12;
+}
+
+.wt-decor--right .wt-decor__art--right,
+.wt-decor--ground .wt-decor__art--right {
+  right: clamp(12px, 4vw, 80px);
+}
+
+.wt-decor--flank .wt-decor__art--left,
+.wt-decor--hero .wt-decor__art--left {
+  left: clamp(8px, 3vw, 72px);
+}
+
+.wt-decor--flank .wt-decor__art--right,
+.wt-decor--hero .wt-decor__art--right {
+  right: clamp(8px, 3vw, 72px);
+}
+
+/* Ana sayfa hero'su: arka plan ve kar ile ayni katta, icerigin altinda.
+   Metin ve butonlarla cakismasin diye yalniz genis ekranda. */
+.wt-decor--hero {
+  z-index: 1;
+}
+
+.wt-decor--hero .wt-decor__art {
+  font-size: clamp(13px, 1.05vw, 17px);
+}
+
+@media (max-width: 1279px) {
+  .wt-decor--hero {
+    display: none;
+  }
+}
+
+/* Projeler: susler vitrin basliginin iki yaninda, kartlarin ustunde. */
+.wt-decor--top {
+  bottom: auto;
+  height: var(--wt-decor-h, 320px);
+}
+
+.wt-snowcap {
+  display: block;
+  margin: 0 0 0.6rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.wt-snowcap--center {
+  text-align: center;
+}
+
+.wt-snowcap .wt-art {
+  display: inline-block;
+}
+
+.wt-snowcap__line {
+  font-size: 15px;
+}
+
+.wt-snowcap .wt-art__drift {
+  color: rgba(186, 230, 253, 0.8);
+}
+
+.wt-snowcap__trees {
+  display: none !important;
+  font-size: 12px;
+  line-height: 1.05;
+}
+
+@media (max-width: 1023px) {
+  .wt-snowcap__line {
+    display: none !important;
+  }
+
+  .wt-snowcap__trees {
+    display: inline-block !important;
+  }
+}
+
+.wt-divider {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  padding: 1.5rem 0 0.5rem;
+  pointer-events: none;
+  user-select: none;
+}
+
+.wt-divider__art {
+  flex: none;
+  font-size: 16px;
+  line-height: 1.1;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+:root[data-theme="winter"] .wt-cap::after {
+  content: '.:*~*:.';
+  /* Alternatif metin bos: ekran okuyucu susu okumasin. */
+  content: '.:*~*:.' / '';
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  z-index: 3;
+  transform: translateX(-50%);
+  font-family: var(--wt-mono);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: pre;
+  color: rgba(240, 249, 255, 0.95);
+  text-shadow: 0 0 2px rgba(11, 29, 56, 0.95), 0 0 8px rgba(125, 211, 252, 0.6);
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .wt-divider__art {
+    font-size: 12px;
+  }
+}
+
+/* ---------------------------------------------------------------
+   404: terminalde `cd` hatasi ve kardan adam
+   --------------------------------------------------------------- */
+
+.wt-404 {
+  /* Header sabit (~72px, mobilde ~64px); ust boslugu header'a gore verip
+     kalan gorunum alaninda ortaliyor, alt sahneyi cok uzaga itmiyor. */
+  min-height: clamp(460px, 64vh, 620px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: calc(72px + 2rem) 20px 2rem;
+  color: var(--wt-snow);
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(125, 211, 252, 0.12), transparent 70%),
+    linear-gradient(180deg, var(--wt-night) 0%, var(--wt-night-2) 60%, var(--wt-night) 100%);
+}
+
+@media (max-width: 999px) {
+  .wt-404 {
+    padding-top: calc(64px + 1.5rem);
+  }
+}
+
+.wt-404__title {
+  margin: 0;
+  font-family: var(--wt-mono);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: rgba(186, 230, 253, 0.7);
+}
+
+.wt-404__code {
+  font-weight: 700;
+  color: var(--wt-frost-ink);
+}
+
+.wt-term--404 {
+  width: min(100%, 660px);
+}
+
+.wt-404__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.wt-404__art {
+  margin: 0;
+  align-self: center;
+  font-family: var(--wt-mono);
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: pre;
+  color: var(--wt-frost-ink);
+}
+
+.wt-404__text {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+@media (min-width: 768px) {
+  .wt-404__body {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .wt-404__art {
+    align-self: auto;
+    flex-shrink: 0;
+  }
+
+  .wt-404__text {
+    flex: 1;
+    gap: 0.45rem;
+  }
+}
+
+.wt-404__btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  background: var(--wt-ice-hot);
+  color: var(--wt-night);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wt-404__btn:hover {
+  background: #ffffff;
+  box-shadow: var(--wt-frost);
+}
+
+.wt-404__btn:focus-visible {
+  outline: 2px solid var(--wt-ice);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------
+   Konami: 0/1 kar taneleri "MACS" yaziyor
+   --------------------------------------------------------------- */
+
+.wt-binary {
+  --cell: min(3.9vw, 30px);
+  position: fixed;
+  inset: 0;
+  /* Header ve cerez bandinin altinda. */
+  z-index: calc(var(--z-nav) - 2);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wt-binary__flake {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin-left: calc(var(--cell) * -0.36);
+  font-family: var(--wt-mono);
+  font-size: calc(var(--cell) * 1.2);
+  font-weight: 700;
+  line-height: 1;
+  color: #e6f6ff;
+  text-shadow: 0 0 8px rgba(125, 211, 252, 0.95), 0 0 2px rgba(11, 29, 56, 0.9);
+  translate: var(--x0) -8vh;
+  opacity: 0;
+  animation: wt-binary var(--dur) cubic-bezier(0.45, 0, 0.25, 1) var(--delay) forwards;
+}
+
+/* Harfler toplanirken arkada koyu hale: hero metninin ustunde okunsun. */
+.wt-binary::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 42vh;
+  width: calc(var(--cell) * 30);
+  height: calc(var(--cell) * 14);
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(8, 22, 41, 0.82), rgba(8, 22, 41, 0));
+  opacity: 0;
+  animation: wt-binary-halo 5.6s ease-in-out 0.3s forwards;
+}
+
+@keyframes wt-binary-halo {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  56%,
+  76% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes wt-binary {
+  0% {
+    translate: var(--x0) -8vh;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  34% {
+    translate: var(--x1) var(--y1);
+  }
+  56%,
+  76% {
+    translate: var(--tx) var(--ty);
+    opacity: 1;
+  }
+  100% {
+    translate: var(--x3) var(--y3);
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Reduced motion: kar canvas'i tek sabit kare, havai fisek ve Konami
+   hic mount edilmiyor. CSS hareketi burada duruyor; global.css
+   animasyonlari 0.01ms'e indirip son kareye atliyor, parilti yarim
+   opaklikta donup kaliyor, imlec gorunur kaliyor.
+   --------------------------------------------------------------- */
+
+.wt-newyear--still .wt-term__cursor {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wt-term__cursor,
+  .wt-art__twinkle,
+  .wt-art__star,
+  .wt-art__orn-a,
+  .wt-art__orn-r,
+  .wt-art__orn-g,
+  .wt-art__window,
+  .wt-art__smoke {
+    animation: none;
+  }
+
+  .wt-art__twinkle,
+  .wt-art__smoke {
+    opacity: 0.6;
+  }
+
+  .wt-art__star,
+  .wt-art__orn-a,
+  .wt-art__orn-r,
+  .wt-art__orn-g,
+  .wt-art__window {
+    opacity: 0.95;
+  }
+
+  .wt-garland {
+    transition: none;
+  }
+}
