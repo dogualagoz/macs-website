@@ -11,7 +11,8 @@
    temali sayfalarda render ediliyor; onlarda on ek yok.
 
    Susler monospace karakterlerden: buz tonlari (#e0f2fe, #bae6fd) degisen
-   opaklikta, kehribar (#fbbf24) yalnizca suslerde. Web fontu yuklenmiyor.
+   opaklikta, kehribar (#fbbf24) yalnizca suslerde. Tek web fontu Wrapped
+   promosunun basligi (dosyanin sonunda).
    =================================================================== */
 
 :root[data-theme="winter"] {
@@ -1245,6 +1246,254 @@
   }
 
   .wt-garland {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------
+   ESOGU Wrapped promosu: CTA ile geri sayim arasinda tek kart.
+   Kart kis gorunumunu degil, tanittigi sitenin kendi kimligini tasiyor:
+   sicak gece siyahi zemin, film greni, kosede yanardoner serit, Archivo
+   Expanded baslik, somon hap dugme. Katmanlar: serit (0) < karartma (1)
+   < gren (2) < metin ve dugme (3). Metin hep karartmanin opak bolgesinde;
+   somon (#f5a69a) #1d1b1a uzerinde 8.8:1, %90 hali 7.4:1, "by macs" 5.9:1.
+   Bu dosyadaki tek web fontu; yalnizca bu kart kullaniyor, preload yok.
+   --------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'WrappedArchivoExpanded';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(../../assets/fonts/ArchivoExpanded-800.woff2) format('woff2');
+}
+
+.wt-wrapped-wrap {
+  margin-top: 1.25rem;
+  display: flex;
+  justify-content: center;
+}
+
+.wt-wrapped {
+  --ew-night: #1d1b1a;
+  --ew-deep: #121110;
+  --ew-salmon: #f5a69a;
+  --ew-cream: #f7efe7;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 34rem;
+  box-sizing: border-box;
+  padding: 14px 18px 14px 20px;
+  text-align: left;
+  text-decoration: none;
+  text-shadow: none;
+  font-family: var(--font-sans);
+  color: var(--ew-salmon);
+  background: var(--ew-night);
+  border: 1px solid rgba(245, 166, 154, 0.2);
+  border-radius: 18px;
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.75), 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.15s ease;
+}
+
+/* Film greni: sitenin kendi gurultu dokusu. */
+.wt-wrapped::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.62'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 160px;
+}
+
+/* Karartma: sol taraf (metin) opak gece siyahi, serit yalnizca sagda acik. */
+.wt-wrapped::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, rgba(18, 17, 16, 0.55) 0%, rgba(18, 17, 16, 0) 55%),
+    linear-gradient(
+      90deg,
+      var(--ew-night) 0%,
+      var(--ew-night) 40%,
+      rgba(29, 27, 26, 0.86) 62%,
+      rgba(29, 27, 26, 0.1) 100%
+    );
+}
+
+.wt-wrapped:hover {
+  color: var(--ew-salmon);
+  border-color: rgba(245, 166, 154, 0.4);
+}
+
+.wt-wrapped:focus-visible {
+  outline: 2px solid var(--ew-salmon);
+  outline-offset: 3px;
+}
+
+.wt-wrapped__ribbon {
+  position: absolute;
+  z-index: 0;
+  top: -45%;
+  right: -10%;
+  width: 72%;
+  height: 150%;
+  pointer-events: none;
+}
+
+.wt-wrapped__ribbon-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wt-wrapped__body,
+.wt-wrapped__cta {
+  position: relative;
+  z-index: 3;
+}
+
+.wt-wrapped__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.wt-wrapped__brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 6px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.wt-wrapped__brand-name {
+  font-weight: 600;
+  color: var(--ew-cream);
+}
+
+.wt-wrapped__brand-by {
+  font-weight: 500;
+  color: rgba(247, 239, 231, 0.58);
+}
+
+.wt-wrapped__title {
+  margin-top: 6px;
+  font-family: 'WrappedArchivoExpanded', 'Arial Black', var(--font-sans);
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--ew-salmon);
+}
+
+.wt-wrapped__title-line {
+  display: block;
+}
+
+.wt-wrapped__text {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: rgba(245, 166, 154, 0.9);
+}
+
+.wt-wrapped__cta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--ew-night);
+  background: var(--ew-salmon);
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.6);
+  transition: background-color 0.15s ease;
+}
+
+.wt-wrapped:hover .wt-wrapped__cta,
+.wt-wrapped:focus-visible .wt-wrapped__cta {
+  background: #f9c0b7;
+}
+
+.wt-wrapped__play {
+  width: 9px;
+  height: 11px;
+  fill: currentColor;
+}
+
+@media (max-width: 480px) {
+  .wt-wrapped-wrap {
+    margin-top: 1rem;
+  }
+
+  .wt-wrapped {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 16px 16px;
+    border-radius: 16px;
+  }
+
+  .wt-wrapped::after {
+    background:
+      linear-gradient(0deg, rgba(18, 17, 16, 0.55) 0%, rgba(18, 17, 16, 0) 55%),
+      linear-gradient(
+        90deg,
+        var(--ew-night) 0%,
+        var(--ew-night) 55%,
+        rgba(29, 27, 26, 0.72) 75%,
+        rgba(29, 27, 26, 0.12) 100%
+      );
+  }
+
+  .wt-wrapped__ribbon {
+    top: -42%;
+    right: -22%;
+    width: 80%;
+    height: 80%;
+  }
+
+  .wt-wrapped__title {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wt-wrapped__ribbon-svg {
+    animation: wt-wrapped-drift 24s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes wt-wrapped-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-6%, 4%, 0) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wt-wrapped,
+  .wt-wrapped__cta {
     transition: none;
   }
 }

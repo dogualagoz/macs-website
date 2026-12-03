@@ -22,6 +22,13 @@ export function hasNewYearArrived(now = Date.now()) {
   return toMs(now) >= NEW_YEAR_AT;
 }
 
+// ESOGÜ Wrapped 2026 hikâyesi bu anda herkese açılıyor (hero promosu).
+export const WRAPPED_LAUNCH_AT = Date.parse('2026-12-12T20:00:00+03:00');
+
+export function hasWrappedLaunched(now = Date.now()) {
+  return toMs(now) >= WRAPPED_LAUNCH_AT;
+}
+
 const pad = (value) => String(value).padStart(2, '0');
 
 /**

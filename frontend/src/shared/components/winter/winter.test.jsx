@@ -6,6 +6,12 @@ import { MemoryRouter, useNavigate } from 'react-router-dom';
 import WinterLayer from './WinterLayer';
 import HeroSnow, { SNOW_LAYERS, flakeCount, makeFlakes } from './HeroSnow';
 import NewYearCountdown, { FIREWORKS_STORAGE_KEY, GREETING } from './NewYearCountdown';
+import WrappedPromo, {
+  WRAPPED_TITLE,
+  WRAPPED_UPLOAD_URL,
+  WRAPPED_URL,
+  ribbonFilterId,
+} from './WrappedPromo';
 import AsciiFireworks, { FIREWORKS_MS, sparkChar } from './AsciiFireworks';
 import WinterPage404, { NOT_FOUND_MESSAGE, SNOWMAN_404, displayPath } from './WinterPage404';
 import WinterScene, { SCENE_HEIGHT, SCENE_WIDTH, buildScene, sceneRuns } from './WinterScene';
@@ -59,6 +65,7 @@ import {
 import {
   NEW_YEAR_AT,
   NEW_YEAR_SEASON_END,
+  WRAPPED_LAUNCH_AT,
   countdownParts,
   formatCountdown,
   isNewYearSeason,
@@ -748,6 +755,114 @@ describe('NewYearCountdown', () => {
     expect(container).toBeEmptyDOMElement();
     // Pencere kapandı: saat durdu, sekme açık kaldıkça uyanmıyor.
     expect(jest.getTimerCount()).toBe(0);
+  });
+});
+
+describe('WrappedPromo', () => {
+  test('launches at 12 December 2026 20:00 Istanbul time', () => {
+    expect(WRAPPED_LAUNCH_AT).toBe(Date.parse('2026-12-12T17:00:00Z'));
+  });
+
+  test('before launch promotes the upload page in a new tab', () => {
+    render(<WrappedPromo clock={at('2026-12-12T19:59:00+03:00')} />);
+    const link = screen.getByRole('link', {
+      name: `${WRAPPED_TITLE}. Kampüsün müzik yılı 12 Aralık 20:00'de açılıyor. Wrapped'ını yükle (yeni sekmede açılır)`,
+    });
+    expect(link).toHaveAttribute('href', WRAPPED_UPLOAD_URL);
+    expect(WRAPPED_UPLOAD_URL).toBe('https://esogunedinliyor.macsclub.com.tr/yukle');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(within(link).getByText('esogunedinliyor')).toBeInTheDocument();
+    expect(within(link).getByText('by macs')).toBeInTheDocument();
+    expect(link.querySelector('.wt-wrapped__title')).toHaveTextContent('ESOGÜ ne dinliyor?');
+    expect(within(link).getByText("Kampüsün müzik yılı 12 Aralık 20:00'de açılıyor")).toBeInTheDocument();
+    expect(within(link).getByText("Wrapped'ını yükle")).toBeInTheDocument();
+    expect(within(link).queryByText('Hikâyeyi gör')).not.toBeInTheDocument();
+    // Oynat üçgeni yalnızca açılıştan sonra.
+    expect(link.querySelector('.wt-wrapped__play')).toBeNull();
+    // Eski terminal istemi gitti.
+    expect(link).not.toHaveTextContent('$ open');
+  });
+
+  test('ribbon is decorative and every instance gets its own blur filter', () => {
+    render(
+      <>
+        <WrappedPromo clock={at('2026-12-10T12:00:00+03:00')} />
+        <WrappedPromo clock={at('2026-12-20T12:00:00+03:00')} />
+      </>
+    );
+    const links = screen.getAllByTestId('wrapped-promo');
+    expect(links).toHaveLength(2);
+
+    const ids = links.map((link) => {
+      const ribbon = link.querySelector('.wt-wrapped__ribbon');
+      expect(ribbon).toHaveAttribute('aria-hidden', 'true');
+      const filter = ribbon.querySelector('filter');
+      const id = filter.getAttribute('id');
+      expect(id).toMatch(/^wt-wrapped-blur-[A-Za-z0-9_-]+$/);
+      expect(ribbon.querySelector('g[filter]')).toHaveAttribute('filter', `url(#${id})`);
+      expect(ribbon.querySelectorAll('path')).toHaveLength(6);
+      return id;
+    });
+    expect(new Set(ids).size).toBe(2);
+  });
+
+  test('ribbonFilterId strips characters that would break url(#...)', () => {
+    expect(ribbonFilterId(':r0:')).toBe('wt-wrapped-blur-r0');
+    expect(ribbonFilterId(':R1a:')).toBe('wt-wrapped-blur-R1a');
+  });
+
+  test('after launch links to the story itself', () => {
+    render(<WrappedPromo clock={at('2026-12-12T20:00:00+03:00')} />);
+    const link = screen.getByTestId('wrapped-promo');
+    expect(link).toHaveAttribute('href', WRAPPED_URL);
+    expect(WRAPPED_URL).toBe('https://esogunedinliyor.macsclub.com.tr/');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(link).toHaveAccessibleName(
+      `${WRAPPED_TITLE}. Kampüsün müzik yılı tek hikâyede. Hikâyeyi gör (yeni sekmede açılır)`
+    );
+    expect(within(link).getByText('Kampüsün müzik yılı tek hikâyede')).toBeInTheDocument();
+    expect(within(link).getByText('Hikâyeyi gör')).toBeInTheDocument();
+    expect(within(link).queryByText("Wrapped'ını yükle")).not.toBeInTheDocument();
+    expect(link.querySelector('.wt-wrapped__play')).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  test('checks once a minute before launch, switches over and then stops ticking', () => {
+    jest.useFakeTimers();
+    jest.setSystemTime(new Date('2026-12-12T19:59:30+03:00'));
+    const setIntervalSpy = jest.spyOn(window, 'setInterval');
+    render(<WrappedPromo />);
+
+    expect(setIntervalSpy).toHaveBeenLastCalledWith(expect.any(Function), 60 * 1000);
+    expect(jest.getTimerCount()).toBe(1);
+    expect(screen.getByTestId('wrapped-promo')).toHaveAttribute('href', WRAPPED_UPLOAD_URL);
+
+    act(() => {
+      jest.advanceTimersByTime(60 * 1000);
+    });
+    expect(screen.getByTestId('wrapped-promo')).toHaveAttribute('href', WRAPPED_URL);
+    expect(jest.getTimerCount()).toBe(0);
+    setIntervalSpy.mockRestore();
+  });
+
+  test('starts no clock after launch', () => {
+    jest.useFakeTimers();
+    try {
+      // Tam açılış anı: sınır dahil, artık saat kurulmuyor.
+      jest.setSystemTime(new Date(WRAPPED_LAUNCH_AT));
+      const atLaunch = render(<WrappedPromo />);
+      expect(screen.getByText('Hikâyeyi gör')).toBeInTheDocument();
+      expect(jest.getTimerCount()).toBe(0);
+      atLaunch.unmount();
+
+      jest.setSystemTime(new Date('2026-12-20T12:00:00+03:00'));
+      render(<WrappedPromo />);
+      expect(screen.getByText('Hikâyeyi gör')).toBeInTheDocument();
+      expect(jest.getTimerCount()).toBe(0);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 });
 
