@@ -11,7 +11,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { m, AnimatePresence, useReducedMotion } from 'framer-motion';
 import '../../../styles/components/hero.css';
-import { AsciiPageDecor, HeroSnow, NewYearCountdown } from '../../../shared/components/winter';
+import { AsciiPageDecor, HeroSnow, NewYearCountdown, WrappedPromo } from '../../../shared/components/winter';
 
 const HERO_NAMES = ['codedrink', 'devbreak', 'log'];
 
@@ -128,6 +128,8 @@ const HeroSection = () => {
             Projeler
           </Link>
         </div>
+
+        <WrappedPromo />
 
         <NewYearCountdown />
 
